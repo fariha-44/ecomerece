@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My E-Commerce Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        /* Reset some default styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        header { background: #222; color: #fff; padding: 20px; text-align: center; }
+        nav { background: #444; padding: 10px; text-align: center; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; }
+           .products { display: flex; flex-wrap: wrap; justify-content: center; margin: 20px; }
+    .product {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin: 10px;
+        padding: 15px;
+        width: 220px;
+        text-align: center;
+        background: #fafafa;
+        transition: transform 0.3s, box-shadow 0.3s;
+        /* Remove these two lines below */
+        /* opacity: 0; */
+        /* transform: translateY(40px); */
+    }    .product img { width: 100%; height: 150px; object-fit: cover; }
+    .product.visible { opacity: 1; transform: translateY(0); box-shadow: 0 4px 20px rgba(0,0,0,0.08);}
+        /* HERO SECTION WITH BACKGROUND IMAGE */
+        .hero {
+            background: linear-gradient(90deg, rgba(72, 205, 96, 0.8) 60%, rgba(215, 206, 206, 0.7) 100%), 
+                        url('./backround.jpeg') center/cover no-repeat;
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+                /* ...existing code... */
+        .product {
+            border: 1px solid #ddd;
+            border-radius: 16px; /* More rounded corners */
+            margin: 10px;
+            padding: 15px;
+            width: 220px;
+            text-align: center;
+            background: #fafafa;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px; /* Rounded image corners */
+            transition: transform 0.3s;
+        }
+        .product:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 32px rgba(150, 40, 150, 0.15);
+        }
+        .product:hover img {
+            transform: scale(1.08) rotate(-2deg);
+        }
+        /* ...existing code... */
+        .hero h2 { font-size: 3em; margin-bottom: 20px; text-shadow: 1px 2px 8px rgba(60, 21, 230, 0.2);}
+        .hero p { font-size: 1.5em; text-shadow: 1px 2px 8px rgba(0,0,0,0.1);}
+        .features { display: flex; justify-content: center; gap: 30px; margin: 40px 0; }
+        .feature { background: #fff; border-radius: 8px; padding: 30px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); width: 220px; text-align: center; transition: transform 0.3s;}
+        .feature:hover { transform: scale(1.05);}
+        .about, .contact { background: #fff; margin: 30px auto; padding: 30px 20px; border-radius: 8px; max-width: 800px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);}
+        .about h2, .contact h2 { color: #28a744; }
+        .cart-animate { animation: cartBounce 0.5s; }
+        @keyframes cartBounce {
+            0% { transform: scale(1);}
+            30% { transform: scale(1.2);}
+            60% { transform: scale(0.9);}
+            100% { transform: scale(1);}
+        }
+        /* CONTACT SECTION DESIGN */
+        .contact {
+            background: linear-gradient(135deg, #28a761 60%, #e0ffe7 100%);
+            color: #fff;
+            font-size: 1.1em;
+            box-shadow: 0 8px 32px rgba(40,167,69,0.15);
+            border: none;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px 30px;
+        }
+        .contact h2 {
+            color: #fff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .contact label, .contact input, .contact textarea {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 1em;
+            color: #222;
+        }
+        .contact input, .contact textarea {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            margin-top: 5px;
+        }
+        .contact button {
+            background: #fff;
+            color: #172d22;
+            font-weight: bold;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .contact button:hover {
+            background: #28a744;
+            color: #fff;
+            border: 1px solid #fff;
+        }
+        footer { background: #249653; color: #fff; text-align: center; padding: 15px; position: fixed; width: 100%; bottom: 0; }
+        @media (max-width: 700px) {
+            .features { flex-direction: column; align-items: center;}
+            .products { flex-direction: column; align-items: center;}
+            .hero h2 { font-size: 2em;}
+            .contact { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FARISHA ONLINE</h1>
+        <p>Shop the best products online!</p>
+    </header>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#aboutme">About Me</a>
+        <a href="#aboutproduct">About Product</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <a href="#cartinfo" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+    <section class="hero">
+        <h2>Welcome to the Future of Shopping</h2>
+        <p>Discover amazing deals and exclusive products!</p>
+        <P> from farisha online</P>
+    </section>
+    <!-- About Me Section -->
+    <section class="about" id="aboutme">
+        <h2>About Me</h2>
+        <p>
+            Hi, I'm Farhia Abdi, passionate about technology and helping people find the best products online. I created this store to make shopping easy and enjoyable for everyone!
+        </p>
+    </section>
+    <!-- About Product Section -->
+    <section class="about" id="aboutproduct">
+        <h2>About Product</h2>
+        <p>
+            Our products are carefully selected for quality and value. Whether you're looking for the latest gadgets or everyday essentials, you'll find something you love here.
+        </p>
+    </section>
+    <section class="features" id="features">
+        <div class="feature">
+            <h3>Free Shipping</h3>
+            <p>On all orders over $50</p>
+        </div>
+        <div class="feature">
+            <h3>24/7 Support</h3>
+            <p>We're here to help anytime</p>
+        </div>
+        <div class="feature">
+            <h3>Secure Payment</h3>
+            <p>100% secure payment</p>
+        </div>
+    </section>
+   <section class="products" id="shop">
+    <div class="product">
+        <img src="./headphones.jpeg" alt="Headphones">
+        <h2>Headphones</h2>
+        <p>$19.99</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product">
+        <img src="./smart watch.jpeg" alt="Smart Watch">
+        <h2>Smart Watch</h2>
+        <p>$29.99</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product">
+        <img src="./camera.jpeg" alt="Camera">
+        <h2>Camera</h2>
+        <p>$99</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product">
+        <img src="./shoes.jpeg" alt="Shoes">
+        <h2>Shoes</h2>
+        <p>$24.5</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product">
+        <img src="./bag.jpeg" alt="Bag">
+        <h2>Bag</h2>
+        <p>$49</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+     <div class="product">
+        <img src="./laptop.jpeg" alt="laptops">
+        <h2>laptops </h2>
+        <p>$200</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+     <div class="product">
+        <img src="./gaming chair.jpeg" alt="gaming chair">
+        <h2>gaming chair</h2>
+        <p>$44</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+     <div class="product">
+        <img src="./phones.jpeg" alt="smartphone">
+        <h2>smartphone</h2>
+        <p>$400</p>
+        <button class="add-cart-btn">Add to Cart</button>
+    </div>
+  </section>
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>
+            We are passionate about bringing you the best products at unbeatable prices. Our mission is to make online shopping easy, fun, and secure for everyone.
+        </p>
+    </section>
+    <!-- Cart Explanation Section -->
+    <section class="about" id="cartinfo">
+        <h2>What is the Cart?</h2>
+        <p>
+            The cart is where you keep products you want to buy. Click "Add to Cart" on any product, and it will appear in your cart. When you're ready, you can check out and complete your purchase!
+        </p>
+    </section>
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <label>Name:<br><input type="text" required></label><br><br>
+            <label>Email:<br><input type="email" required></label><br><br>
+            <label>Message:<br><textarea rows="4" required></textarea></label><br><br>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <footer>
+        &copy; 2024 My E-Commerce Store. All rights reserved.
+    </footer>
+    <script>
+        // Animate products on scroll
+        function animateProducts() {
+            const products = document.querySelectorAll('.product');
+            const triggerBottom = window.innerHeight * 0.9;
+            products.forEach(product => {
+                const boxTop = product.getBoundingClientRect().top;
+                if (boxTop < triggerBottom) {
+                    product.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', animateProducts);
+        window.addEventListener('load', animateProducts);
+
+        // Cart animation and count
+        let cartCount = 0;
+        const cartCountSpan = document.getElementById('cart-count');
+        const cartLink = document.getElementById('cart-link');
+        document.querySelectorAll('.add-cart-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                cartCount++;
+                cartCountSpan.textContent = cartCount;
+                cartLink.classList.add('cart-animate');
+                setTimeout(() => cartLink.classList.remove('cart-animate'), 500);
+            });
+        });
+
+        // Hero text animation
+        window.addEventListener('load', () => {
+            const hero = document.querySelector('.hero h2');
+            hero.style.opacity = 0;
+            hero.style.transform = 'translateY(-30px)';
+            setTimeout(() => {
+                hero.style.transition = 'all 1s';
+                hero.style.opacity = 1;
+                hero.style.transform = 'translateY(0)';
+            }, 200);
+        });
+
+        // Contact form animation
+        const contactSection = document.querySelector('.contact');
+        contactSection.addEventListener('mouseenter', () => {
+            contactSection.style.boxShadow = '0 8px 32px rgba(40,167,69,0.15)';
+        });
+        contactSection.addEventListener('mouseleave', () => 
+            contactSection.style.boxShadow = '0 2px 8px rgba(40,167,69,0.06)'
+        );
